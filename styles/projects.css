@@ -2029,3 +2029,20 @@ footer [data-action='photo-sources']:hover {
     background: var(--tint);
   }
 }
+
+/* Show the original validator row at a readable scale, including in dark mode. */
+.reader .full-image[data-file^="validator-"] .full-cover {
+  display: block;
+  max-width: 560px;
+  margin: 12px auto 18px;
+  padding: clamp(6px, 1vw, 14px);
+  background: white;
+  border-radius: 8px;
+}
+.reader .full-image[data-file^="validator-"] + .evidence-caption {
+  text-wrap: balance;
+}
+.reader .plate-link:is([data-file="pond-meter"], [data-file="solar-meter"]) img {
+  aspect-ratio: auto;
+  background: white;
+}
