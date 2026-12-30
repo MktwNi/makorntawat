@@ -11,7 +11,7 @@ const coverSources = [
     'สื่อการอบรม | การประเมินคาร์บอนฟุตพริ้นท์ขององค์กร จ.สระแก้ว วันที่ 5 มีนาคม 2569',
   ],
   ['poster-gcc-four', 'ภาพประกอบกิจกรรมกลุ่มจากงานสัมมนาของสถาบันอาหาร'],
-  ['poster-gcc-verification', 'ภาพประกอบ | ทบทวนข้อมูลการจัดทำบัญชีคาร์บอนในสถานประกอบการ'],
+  ["poster-gcc-verification", "สื่อการอบรม | ขั้นตอนการจัดทำรายงาน"],
   ['poster-fti-seminar', 'ภาพประกอบ | กระบวนการผลิตในโรงงาน'],
   ['poster-carbonform', 'ภาพวิทยากร | มกรธวัช นิธิวริศวรกุล หน้าฉาก GCC วันที่ 30 กรกฎาคม 2568'],
   ['poster-gulf-safety', 'ภาพประกอบ | การฝึกภาคสนามเรื่องความปลอดภัยทางไฟฟ้าของศรีชลธร'],
@@ -35,7 +35,7 @@ const coverSources = [
     'Sarah Elizabeth',
     'https://unsplash.com/photos/person-holding-pen-writing-on-paper-O3gOgPB4sRU',
   ],
-  ['poster-net-zero', 'นำเสนอข้อมูลในโครงการ Net Zero ชุมพร'],
+  ["poster-net-zero", "ภาพประกอบการสำรวจพื้นที่"],
   [
     'poster-p4',
     'หม้อแปลงไฟฟ้า',
@@ -73,12 +73,7 @@ const coverSources = [
     'กรมโรงงานอุตสาหกรรม',
     'https://sustainchem.diw.go.th/home/',
   ],
-  [
-    'poster-tourism',
-    'บรรยากาศงานมหาสงกรานต์ 2568 ณ ท้องสนามหลวง',
-    'การท่องเที่ยวแห่งประเทศไทย (ททท.)',
-    'https://www.tatnews.org/2025/04/maha-songkran-world-water-festival-2025-ignites-with-grand-parade-in-bangkok/',
-  ],
+  ["poster-tourism", "ตัวอย่างแดชบอร์ดคาร์บอนจากข้อมูลสมมติ"],
   [
     'poster-p5',
     'อุปกรณ์สปา',
@@ -87,7 +82,7 @@ const coverSources = [
   ],
   ['poster-gcc-operations', 'Sales Tracker ของ GCC | หน้าจอจากชุดข้อมูลตัวอย่าง'],
   ['poster-set-carbon', 'หน้าสรุปจากคู่มือ SET Carbon สำหรับผู้ใช้ทั่วไป | ข้อมูลตัวอย่าง'],
-  ['poster-cases', 'หารือข้อมูลกับทีมโรงงาน'],
+  ["poster-cases", "ผังขั้นตอนของระบบต้นแบบ"],
   [
     'poster-p1',
     'แดชบอร์ดบนคอมพิวเตอร์และมือถือ',
@@ -108,7 +103,7 @@ const coverSources = [
   ],
   ['poster-erp', 'จุดจ่ายเชื้อเพลิงในโรงงาน'],
   ['poster-p0', 'ภาพมุมสูงของถนนและชุมชน'],
-  ['poster-cfo', 'ประชุมเรื่องการจัดเก็บข้อมูลคาร์บอน'],
+  ["poster-cfo", "สื่อการอบรม | คาร์บอนฟุตพริ้นท์ขององค์กร"],
   ['poster-cfp', 'วัตถุดิบในโรงงานแปรรูป'],
   [
     'poster-tver',
@@ -135,7 +130,7 @@ function showCoverSources() {
     `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(text)}</a>`;
   const entries = items
     .map(([id, caption, author, url]) => {
-      const source = ['poster-sustainchem', 'poster-tourism', 'poster-ghg-lessons'].includes(id)
+      const source = ['poster-sustainchem', 'poster-ghg-lessons'].includes(id)
         ? link(url, author)
         : !author
           ? 'ภาพจากแฟ้มงานของมกรธวัช'

@@ -479,31 +479,6 @@ function trainingAgenda(r, pages) {
       .join('')}</div>
   </section>`;
 }
-// Link each festival to its TAT press release. Only render photos in the visible album.
-const festivalCredits = {
-  'tat-ttf': 'https://www.tatnewsthai.org/article-infos/5942',
-  'tat-songkran': 'https://www.tatnewsthai.org/article-infos/5951',
-};
-function festivalStrip(r, photos) {
-  const dashboard = r.gallery.find(([key]) => key === 'tourism-desk' && assets[key]);
-  return `<section class="festival-strip" aria-label="งานเทศกาลในแดชบอร์ด">
-    <div class="festival-heading"><h2>กิจกรรมที่ประเมิน</h2>
-    ${dashboard ? `<button data-file="tourism-desk" data-item="tourism">ดูแดชบอร์ด ${icon('arrow-up-right', 17)}</button>` : ''}</div>
-    <div class="festival-pair">${photos
-      .map(
-        ([file, label]) => `
-      <figure>
-        <button class="${file === r.cover ? 'full-image' : 'plate-link'}" data-file="${file}" data-item="tourism" aria-label="ขยายภาพ ${e(label)}">
-          <img src="${assets[file]}" alt="">
-        </button>
-        <figcaption>${e(label.replace(/ \| ภาพจาก ททท\.$/, ''))}
-          <a href="${festivalCredits[file]}" target="_blank" rel="noopener noreferrer">ภาพจาก ททท. ${icon('arrow-up-right', 14)}</a>
-        </figcaption>
-      </figure>`,
-      )
-      .join('')}</div>
-  </section>`;
-}
 // Timestamps refer to the 63-second Blender cut, independent of the 12 training scenarios.
 const vrChapters = [
   [0, 'พื้นที่จำลองในโรงงาน'],
@@ -578,8 +553,8 @@ function mountVrFilm() {
     });
   });
 }
-function evidence(r, shown = []) {
-  const more = r.gallery?.filter((photo) => photo[0] !== r.cover && !shown.includes(photo));
+function evidence(r) {
+  const more = r.gallery?.filter((photo) => photo[0] !== r.cover);
   if (more?.length) {
     const talkHeading = more.some(([key]) => key.startsWith('event-'))
       ? 'ภาพกิจกรรมและเอกสาร'
@@ -589,8 +564,6 @@ function evidence(r, shown = []) {
         ? 'ภาพออกแบบหน้าจอฝึก VR'
         : r.id === 'set-carbon'
           ? 'ตัวอย่างจากคู่มือผู้ใช้ SET Carbon'
-          : r.id === 'tourism' && more.some(([key]) => Object.hasOwn(festivalCredits, key))
-            ? 'ภาพกิจกรรมและเอกสาร'
             : r.id === 'sme-cluster'
               ? 'เอกสารประกอบโครงการ'
               : r.id === 'sustainchem'
@@ -740,12 +713,6 @@ function details(record) {
   const website = r.kind === 'projects' && projectWebsite(r.website);
 
   const primary = r.gallery?.find(([id]) => id === r.cover);
-  const photos =
-    r.kind === 'projects' && r.id === 'tourism'
-      ? r.gallery?.filter(([key]) => Object.hasOwn(festivalCredits, key) && assets[key])
-      : null;
-  const pair = photos?.length === 2 && photos.includes(primary);
-  if (pair && photos[0] !== primary) photos.reverse();
   const talk = r.kind === 'projects' && projectFamily(r).slug === 'speaking';
   const speaker = talk && r.cover === 'event-carbonform-speaker' && primary;
   const showcase = website && thumb(r) && !talk;
@@ -753,9 +720,7 @@ function details(record) {
   const film = hasVrFilm(r);
   const leadMedia = film
     ? vrFilm(r)
-    : pair
-      ? festivalStrip(r, photos)
-      : `${thumb(r) ? `<button class="full-image${talk ? ' talk-evidence' : ''}" data-file="${primary ? e(r.cover) : 'original'}" data-item="${r.id}" aria-label="ขยายภาพ ${e(primary?.[1] || r.title)}">${image(r, 'full-cover')}</button>` : ''}
+    : `${thumb(r) ? `<button class="full-image${talk ? ' talk-evidence' : ''}" data-file="${primary ? e(r.cover) : 'original'}" data-item="${r.id}" aria-label="ขยายภาพ ${e(primary?.[1] || r.title)}">${image(r, 'full-cover')}</button>` : ''}
       ${primary ? `<p class="evidence-caption">${e(primary[1])}</p>` : ''}`;
   const cluster = r.kind === 'projects' && r.id === 'sme-cluster';
   const advisory = r.kind === 'projects' && r.id === 'net-zero' && !talk && !showcase;
@@ -799,7 +764,7 @@ function details(record) {
       ${showcase ? '</div>' : ''}
       ${!label && !spread ? flow : ''}
       ${trainingAgenda(r, pages)}
-      ${lessons ? '' : evidence(r, pair ? photos : [])}
+      ${lessons ? '' : evidence(r)}
       ${spread ? '</div></div>' : ''}
       ${r.kind === 'projects' ? relatedSystem(r.id) : ''}
     </article></div>`;
