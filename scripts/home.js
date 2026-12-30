@@ -216,7 +216,7 @@ function waveHome() {
         }
       </div>
       ${landscape.foreground}
-      <button class="welcome" data-action="guide" aria-haspopup="dialog" aria-label="ให้มกรจิ๋วพาชมเว็บไซต์" ${compactGuide ? 'hidden' : ''}>
+      <button class="welcome" data-action="guide" aria-haspopup="dialog" aria-label="ให้มกรพาชมเว็บไซต์" ${compactGuide ? 'hidden' : ''}>
         ${guideArt('wave')}
         <svg class="hello-rays" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-width="4" aria-hidden="true">
           <path stroke="#eda21a" d="M6 26l11 2M13 10l9 9M30 4l1 11"/>

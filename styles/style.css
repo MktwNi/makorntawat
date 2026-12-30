@@ -3020,7 +3020,7 @@ fieldset small {
   }
   #companion:not(.compact):is(:hover, :focus-visible):before {
     position: absolute;
-    content: 'ให้มกรจิ๋วพาชมไหมครับ';
+    content: 'ให้มกรพาชมไหมครับ';
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 12px 12px 1px 12px;

@@ -333,7 +333,7 @@ function chrome() {
     <a class="brand" href="#home" aria-label="มกรธวัช นิธิวริศวรกุล หน้าแรก"><img src="${assets.logo}" alt=""><span lang="en">Makorntawat <b>N.</b></span></a>
     <nav id="rail" aria-label="เมนูหลัก">${nav.map(railLink).join('')}<a href="#contact" class="nav-contact">ติดต่อ</a></nav>
     <div class="actions">
-      <button id="companion" data-action="guide" aria-haspopup="dialog" aria-label="มกรจิ๋ว พาชมเว็บไซต์" hidden></button>
+      <button id="companion" data-action="guide" aria-haspopup="dialog" aria-label="มกร พาชมเว็บไซต์" hidden></button>
       ${iconBtn('search', 'search', 'ค้นหา (⌘ K)', 'search')}
       <a href="#saved" class="icon-btn nav-saved" aria-label="ที่บันทึก" title="ที่บันทึก">${icon('page-bookmark', 21)}</a>
       ${iconBtn('theme', 'moon', 'ใช้โหมดมืด')}
@@ -870,7 +870,7 @@ function syncGuide() {
 }
 function guideMenu() {
   const descriptions = {
-    home: 'สวัสดีครับ มกรจิ๋วพร้อมพาชมแล้ว อยากเริ่มที่ไหนครับ',
+    home: 'สวัสดีครับ มกรพร้อมพาชมแล้ว อยากเริ่มที่ไหนครับ',
     projects: 'เลือกชมตัวอย่างผลงานหรือดูใบรับรองต่อได้เลยครับ',
     certificates:
       'กดรูปเพื่อดูทักษะและตัวอย่างการนำไปใช้ แล้วกดลูกศรเพื่อดูใบอื่นในหมวดเดียวกันได้ครับ',
@@ -901,11 +901,11 @@ function guideMenu() {
   };
   const count = published('certificates').filter((r) => thumb(r)).length;
   modal(
-    'มกรจิ๋ว',
+    'มกร',
     `
     <div class="tour-hello"><div><b>${page === 'home' ? 'ยินดีต้อนรับครับ' : 'ไปไหนต่อดีครับ'}</b><p>${descriptions[page]}</p></div>
       ${guideArt(page === 'home' ? 'guide' : guidePoses[page])}</div>
-    <nav class="tour-links" aria-label="มกรจิ๋วแนะนำ">
+    <nav class="tour-links" aria-label="มกรแนะนำ">
       ${choice('projects', 'สำรวจผลงาน', 'โครงการและผลงาน ' + published('projects').length + ' รายการ')}
       ${hasSectors() ? link('projects/p3', 'checkmark', 'ตารางงานทวนสอบ', 'บทบาทรายสาขาใน 13 Sector ของ CFO') : ''}
       ${publicWorks().length ? link(publicPath, 'briefcase', publicLabel, publicWorks().length + ' โครงการ') : ''}
