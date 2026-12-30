@@ -89,8 +89,7 @@ main.addEventListener('click', (event) => {
   const details = summary.parentElement,
     group = details.parentElement;
   const expand = !details.open || details.hasAttribute('data-closing');
-  // Workflow steps are exclusive. Audit examples can stay open for comparison.
-  if (expand && group.classList.contains('work-flow')) {
+  if (expand) {
     for (const other of group.querySelectorAll(':scope > details[open]:not([data-closing])')) {
       if (other !== details) setFoldOpen(other, false);
     }
