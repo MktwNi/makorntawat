@@ -2006,3 +2006,26 @@ footer [data-action='photo-sources']:hover {
 }
 .plate.poster:has(.cover[data-photo="ghg-lessons"])::after { content: none; }
 .plate.poster:has(.cover[data-photo="ghg-lessons"]) .talk-photo { inset: 6px auto auto 6px; }
+@media (max-width: 600px) {
+  .project-shelf .plate.poster:has(.cover[data-photo="ghg-lessons"]) {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    height: auto;
+    background: var(--tint);
+  }
+  .project-shelf .plate.poster .cover[data-photo="ghg-lessons"] {
+    position: static;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .project-shelf .plate.poster:has(.cover[data-photo="ghg-lessons"]) .talk-photo {
+    position: static;
+    width: 100%;
+    padding: 3px 1px;
+    border-radius: 0;
+    text-align: center;
+    color: var(--blue);
+    background: var(--tint);
+  }
+}
