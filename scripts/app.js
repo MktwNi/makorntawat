@@ -410,7 +410,9 @@ function linkedProjectCard(r, href) {
   const onsite =
     talk && r.poster === 'poster-' + r.id && ['green-skills', 'nakhon-nayok'].includes(r.id);
   const visual =
-    r.poster === 'poster-carbonform'
+    r.poster === 'poster-ghg-lessons'
+      ? 'ภาพจากบทเรียน'
+      : r.poster === 'poster-carbonform'
       ? 'ภาพวิทยากร'
       : onsite
         ? 'ภาพหน้างาน'
@@ -748,6 +750,7 @@ function details(record) {
   const talk = r.kind === 'projects' && projectFamily(r).slug === 'speaking';
   const speaker = talk && r.cover === 'event-carbonform-speaker' && primary;
   const showcase = website && thumb(r) && !talk;
+  const lessons = talk && setCarbonLessons(r);
   const film = hasVrFilm(r);
   const leadMedia = film
     ? vrFilm(r)
@@ -764,7 +767,7 @@ function details(record) {
   const facts = [
     ['บทบาท', r.role],
     [
-      talk ? (r.id === 'sa-kaeo' ? 'สถานที่' : speaker ? 'หน่วยงาน' : 'เวทีและหน่วยงาน') : 'ผลงาน',
+      talk ? (r.id === 'sa-kaeo' ? 'สถานที่' : (speaker || lessons) ? 'หน่วยงาน' : 'เวทีและหน่วยงาน') : 'ผลงาน',
       r.source,
     ],
     ['ขอบเขต', r.length],
@@ -791,13 +794,13 @@ function details(record) {
       ${speaker ? '</div>' : ''}
       ${spread ? '<div class="cluster-spread">' + (cluster ? clusterHistory(r) : `<div><div class="prose">${paragraphs(r.body)}</div>${flow}</div>`) + '<div class="cluster-evidence">' : ''}
       ${showcase ? '<div class="web-showcase"><div>' : ''}
-      ${speaker ? '' : leadMedia}
+      ${speaker ? '' : lessons || leadMedia}
       ${showcase ? '</div>' : ''}
       ${talk || spread || label ? '' : `<div class="prose">${paragraphs(r.body)}</div>`}
       ${showcase ? '</div>' : ''}
       ${!label && !spread ? flow : ''}
       ${trainingAgenda(r, pages)}
-      ${evidence(r, pair ? photos : [])}
+      ${lessons ? '' : evidence(r, pair ? photos : [])}
       ${spread ? '</div></div>' : ''}
       ${r.kind === 'projects' ? relatedSystem(r.id) : ''}
     </article></div>`;

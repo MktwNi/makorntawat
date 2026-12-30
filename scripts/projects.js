@@ -395,3 +395,34 @@ function clusterHistory(r) {
     ${job ? `<a class="source-link" href="#work/r4">ประสบการณ์ที่สถาบันอาหาร ${icon('arrow-right', 17)}</a>` : ''}
   </div>`;
 }
+
+// จับคู่ภาพกับคลิปตามรหัสไฟล์ เพื่อให้ลิงก์ยังตรงเมื่อแก้คำบรรยายหรือซ่อนภาพ
+function setCarbonLessons(project) {
+  if (project.id !== 'ghg-lessons' || !project.gallery?.length) return '';
+  const videos = {
+    'set-module1': ['Module 1', 'S0eAXQvEGzY', 'ดูบทที่ 1 บน YouTube'],
+    'set-module2': ['Module 2', 'AlB6WXv_sCo', 'ดูบทที่ 2 บน YouTube'],
+    'set-flow': ['ตัวอย่างจากบทที่ 2', 'AlB6WXv_sCo&t=1024s', 'ดูช่วงนี้ที่ 17:04'],
+  };
+  const photos = project.gallery;
+  if (!photos.some(([id]) => id === project.cover) ||
+      !photos.every(([id]) => Object.hasOwn(videos, id) && assets[id])) return '';
+  const cards = photos.map(([id, caption], index) => {
+    const [chapter, video, link] = videos[id];
+    const url = 'https://www.youtube.com/watch?v=' + video;
+    return `<figure class="lesson-frame${id === 'set-flow' ? ' lesson-example' : ''}">
+      <button type="button" class="lesson-zoom${index === 0 ? ' talk-evidence' : ''}" data-item="ghg-lessons" data-file="${id}" aria-label="ขยายภาพ ${e(caption)}">
+        <img src="${assets[id]}" alt="${e(caption)}">
+      </button>
+      <figcaption>
+        <span>${chapter}</span>
+        <h3>${e(caption)}</h3>
+        <a href="${e(url)}" target="_blank" rel="noopener noreferrer">${link} ${icon('arrow-up-right', 17)}</a>
+      </figcaption>
+    </figure>`;
+  });
+  return `<section class="lesson-media" aria-label="บทเรียน SETCarbon">
+    <div class="lesson-frames">${cards.join('')}</div>
+    <p class="lesson-credit">ภาพจากวิดีโอของตลาดหลักทรัพย์แห่งประเทศไทย | ช่อง SET Thailand</p>
+  </section>`;
+}

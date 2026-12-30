@@ -116,7 +116,7 @@ const coverSources = [
     '阿瞒',
     'https://unsplash.com/photos/wind-turbines-on-rolling-green-hills-with-winding-road-RWW_44m6rso',
   ],
-  ['poster-ghg-lessons', 'เบื้องหลังการบันทึกภาพระหว่างลงพื้นที่'],
+  ['poster-ghg-lessons', 'ภาพจากบทเรียน SETCarbon | บทที่ 1', 'SET Thailand', 'https://www.youtube.com/watch?v=S0eAXQvEGzY&t=21s'],
   ['poster-p2', 'แนวสายไฟฟ้าและงานก่อสร้างริมทาง'],
   ['poster-p7', 'ภาพเรนเดอร์จากงานวิจัย VR | ฉากจำลองการทำงานในที่อับอากาศ'],
   [
@@ -135,7 +135,7 @@ function showCoverSources() {
     `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(text)}</a>`;
   const entries = items
     .map(([id, caption, author, url]) => {
-      const source = ['poster-sustainchem', 'poster-tourism'].includes(id)
+      const source = ['poster-sustainchem', 'poster-tourism', 'poster-ghg-lessons'].includes(id)
         ? link(url, author)
         : !author
           ? 'ภาพจากแฟ้มงานของมกรธวัช'

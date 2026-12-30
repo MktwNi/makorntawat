@@ -126,7 +126,9 @@ portfolio.assets = {
   "job-training": "assets/photos/job-training.webp",
   "job-verification": "assets/photos/job-verification.webp",
   "job-workshop": "assets/photos/job-workshop.webp",
-  "lesson-cv": "assets/photos/lesson-cv.webp",
+  "set-module1": "assets/photos/set-module1.jpg",
+  "set-module2": "assets/photos/set-module2.jpg",
+  "set-flow": "assets/photos/set-flow.jpg",
   "lifting": "assets/photos/lifting.webp",
   "onsite": "assets/photos/onsite.webp",
   "permissions": "assets/photos/permissions.webp",
@@ -222,7 +224,7 @@ portfolio.assets = {
   "poster-ghg-platform": "assets/covers/poster-ghg-platform.webp",
   "poster-report-uat": "assets/covers/poster-report-uat.webp",
   "poster-erp": "assets/covers/poster-erp.webp",
-  "poster-ghg-lessons": "assets/covers/poster-ghg-lessons.webp",
+  "poster-ghg-lessons": "assets/photos/set-module1.jpg",
   "portrait": "assets/photos/portrait.png",
   "waveIsland": "assets/photos/waveIsland.webp"
 };

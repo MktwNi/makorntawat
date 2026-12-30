@@ -1922,3 +1922,87 @@ footer [data-action='photo-sources']:hover {
     display: none;
   }
 }
+
+/* ภาพจริงจากบทเรียน SETCarbon */
+.lesson-media { margin-top: 1.35rem; }
+.lesson-frames {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+.lesson-frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  break-inside: avoid;
+}
+.lesson-zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.lesson-zoom:hover { border-color: var(--blue); }
+.lesson-zoom img { display: block; width: 100%; height: auto; }
+.lesson-frame figcaption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: .8rem;
+  text-align: left;
+}
+.lesson-frame figcaption span {
+  color: var(--blue);
+  font-size: .875rem;
+  font-weight: 500;
+}
+.reader .lesson-frame h3 {
+  margin: .2rem 0 .4rem;
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--ink);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.lesson-frame a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  margin-top: auto;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--blue);
+}
+.lesson-frame a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lesson-example {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 36%) 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+}
+.lesson-example figcaption { margin: 0; }
+.reader .lesson-credit { color: var(--muted); font-size: .875rem; margin: 1.15rem 0 0; }
+@media (max-width: 680px) {
+  .lesson-frames, .lesson-example { grid-template-columns: minmax(0, 1fr); }
+  .lesson-example { gap: .8rem; }
+  .lesson-frames { gap: 1.1rem; }
+  .lesson-frame + .lesson-frame { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+}
+
+.reader .lesson-zoom { margin-top: 0; }
+.plate.poster .cover[data-photo="ghg-lessons"]:not([data-photo="custom"]) {
+  object-fit: contain;
+  background: #f7f5e9;
+  filter: none;
+}
+.plate.poster:has(.cover[data-photo="ghg-lessons"])::after { content: none; }
+.plate.poster:has(.cover[data-photo="ghg-lessons"]) .talk-photo { inset: 6px auto auto 6px; }
