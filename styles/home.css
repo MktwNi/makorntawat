@@ -716,24 +716,15 @@
   isolation: isolate;
   min-width: 0;
 }
-.island:before {
-  content: '';
-  position: absolute;
-  inset: 15% -3% -4%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse closest-side at 50% 67%, #3e91a32e 30%, transparent 98%),
-    radial-gradient(ellipse closest-side at center, #99deda4a 64%, transparent 100%);
-}
+/* The SVG palette follows the selected theme, including in the offline file. */
 .island img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 12px 10px #2155621a);
+  color-scheme: light;
 }
 [data-theme='dark'] .island img {
-  filter: brightness(0.77) saturate(0.9) hue-rotate(7deg) drop-shadow(0 12px 10px #050d1e40);
+  color-scheme: dark;
 }
 .island-motion {
   position: absolute;
@@ -776,7 +767,7 @@
   }
 }
 .island-pin {
-  --pin-bg: #0a5262;
+  --pin-bg: var(--station);
   --size: 36px;
   position: absolute;
   z-index: 1;
@@ -786,26 +777,25 @@
   width: 48px;
   height: 48px;
   transform: translate(-50%, -100%);
-  color: white;
-  filter: drop-shadow(0 3px 4px #07223352);
+  color: var(--route);
   border-radius: 28px;
   outline-offset: 3px;
 }
 .island-pin.campus {
-  left: 21%;
-  top: 59%;
+  left: 20.65%;
+  top: 55%;
 }
 .island-pin.power {
-  left: 29%;
+  left: 32.3%;
   top: 30%;
 }
 .island-pin.factory {
-  left: 76%;
-  top: 31%;
+  left: 67.3%;
+  top: 28%;
 }
 .island-pin.office {
-  left: 80%;
-  top: 60%;
+  left: 77.95%;
+  top: 55%;
 }
 .island-pin:before {
   content: '';
@@ -813,14 +803,15 @@
   top: calc(var(--size) / 2);
   width: 2px;
   height: calc(100% - var(--size) / 2);
-  background: white;
+  background: var(--route);
 }
 .island-pin span {
   position: relative;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 2px solid white;
+  border: 1.7px solid var(--route);
+  box-shadow: 0 0 0 3px var(--sky);
   width: var(--size);
   height: var(--size);
   font: 600 16px/1 var(--typeface);
@@ -833,8 +824,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 4px #06303f66;
+  background: var(--route);
+  box-shadow: 0 0 0 2px var(--sky);
 }
 .island-pin[aria-pressed='true'] {
   --pin-bg: var(--gold);
@@ -842,13 +833,14 @@
   z-index: 2;
 }
 .island-pin[aria-pressed='true'] span {
-  scale: 1.18;
+  scale: 1.1;
+  border-color: var(--gold);
 }
 .island-pin[aria-pressed='true']:after {
   background: var(--gold);
   box-shadow:
-    0 0 0 2px #fff,
-    0 0 0 6px #ffc44870;
+    0 0 0 2px var(--sky),
+    0 0 0 5px #ffc44855;
 }
 @media (prefers-reduced-motion: no-preference) {
   .stop-name .icon,
@@ -942,10 +934,10 @@
 }
 @media (max-width: 520px), (min-width: 821px) and (max-width: 1050px) {
   .island-pin {
-    --size: 29px;
+    --size: 28px;
     width: 44px;
     height: 44px;
-    transform: translate(-50%, -88%);
+    transform: translate(-50%, -100%);
   }
   .island-pin span {
     font-size: 13px;

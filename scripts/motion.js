@@ -148,15 +148,13 @@ function islandScene(ctx, sky = '#f0fbff') {
       [745, 483, 520, 589, 424, 634],
     ],
   );
-  const trees = new Path2D(
+  // Keep the traffic behind the foreground shrubs and bridge towers in city.svg.
+  const occlusion = new Path2D(
     [
-      'M10 705 Q88 654 145 751 L115 792 L42 791 Z',
-      'M277 899 Q272 849 315 858 L363 895Z M604 872 Q609 820 668 826 Q678 799 701 812 L727 853Z',
-      'M1302 841 Q1316 781 1354 798 L1374 830Z M1367 802 Q1380 746 1426 762 L1410 818Z',
-      'M1446 721 Q1441 675 1470 665 L1468 627 Q1470 582 1527 582 L1533 642 L1536 735 L1511 695 L1482 693Z',
-      'M425 604 L451 575 L482 625 L482 683 L411 662Z M475 653 Q491 566 537 591 Q585 534 602 602 L563 648Z',
-      'M976 419 Q989 387 1008 405 L1021 439 L963 444Z M965 376 L964 355 L1039 356 L1034 388Z',
-      'M681 488 L689 377 L696 375 L719 535 L699 549 L685 406 L691 473Z M831 405 L837 314 L841 315 L869 477 L850 482 L839 355 L836 426Z',
+      'M282 908q12-76 84-11v10Z M589 878q29-86 112-10v12Z M1299 839q29-63 90-4v10Z',
+      'M0 646H64L95 767 28 794H0Z M1459 565H1536V692L1491 688Z',
+      'M374 580H548L592 597 543 661H374Z M967 430Q1000 346 1047 391V440Z',
+      'M680 510l6-133h8l24 155-14 6-13-115-1 84Z M830 449l4-137h9l25 154-15 7-14-117 1 88Z',
     ].join(' '),
   );
   function traffic(t) {
@@ -170,18 +168,18 @@ function islandScene(ctx, sky = '#f0fbff') {
     }
     const gold = ['#ffb619', '#de7408', '#ffed86'],
       teal = ['#008298', '#066476', '#8fe5e6'];
-    const ruby = ['#e44739', '#b62b22', '#ffac85'],
+    const mint = ['#50b69e', '#126f77', '#c9ec98'],
       navy = ['#23619e', '#113f6a', '#b8e3ff'];
     const a = t / cycle;
     run(bridge, a * 3 + 0.41, 0.56, gold);
-    run(bridgeBack, a * 3 + 0.13, 0.52, ruby);
+    run(bridgeBack, a * 3 + 0.13, 0.52, mint);
     run(farLane, a * 2 + 0.17, 0.94, gold);
     run(farLane, a * 2 + 0.67, 0.85, teal, true);
-    run(nearLane, a + 0.22, 1.02, ruby);
+    run(nearLane, a + 0.22, 1.02, mint);
     run(nearLane, a + 0.54, 0.95, navy, true);
     run(nearLane, a + 0.87, 0.85, teal);
     ctx.save();
-    ctx.clip(trees);
+    ctx.clip(occlusion);
     ctx.clearRect(0, 0, 1536, 1024);
     ctx.restore();
   }
@@ -597,14 +595,17 @@ function islandScene(ctx, sky = '#f0fbff') {
     const loadX = lateral + sway,
       hookX = reach + sway - sin(TAU * fly) * Math.sign(x3 - x2) * 2.1;
     // Stable outriggers, a swivel, a hydraulic ram and a telescopic outer arm.
-    draw('M1144 312 L1167 292 L1224 295 L1243 311 L1225 325 L1189 331 L1145 326Z', '#ead8bd');
+    draw(
+      'M1144 312 L1167 292 L1224 295 L1243 311 L1225 325 L1189 331 L1145 326Z',
+      night ? '#27555d' : '#b4dfd5',
+    );
     for (const [x, y] of spots)
       line(
         [
           [x - 12, y - 3],
           [x + 12, y - 1],
         ],
-        '#c6ac88',
+        '#68b2af',
         3,
       );
     const boomY = 151 + (reach - 1153) * 0.31;
@@ -867,14 +868,14 @@ function islandScene(ctx, sky = '#f0fbff') {
     [
       'M450 602 L541 551 L681 378 L688 355 L697 376 L741 419 L827 326 L844 321 L861 367 L930 415 L986 401 L986 416 L944 432 L846 465 L716 522 L711 548 L732 552 L731 564 L700 571 L651 559 L648 549 L449 638Z',
       'M704 496 L851 438 L872 467 L872 483 L883 485 L881 495 L850 500 L802 488 L803 481 L716 524 Z',
-      'M215 530 L234 492 L240 475 L243 492 L269 529 L269 591 L212 583Z M987 521 Q1104 474 1228 510 L1111 566 L987 606Z M1237 552 L1374 492 Q1447 486 1453 511 L1412 637 L1240 620Z',
+      'M1206 564Q1320 478 1415 505V710H1206Z M984 556Q1095 491 1200 526V712H984Z',
     ].join(' '),
   );
   const riverEdge = new Path2D(
     'M0 405 Q45 478 384 458 L677 451 L790 412 L963 444 Q1453 465 1535 397 L1535 499 L1404 503 Q1062 460 943 569 L807 623 L485 655 L0 553Z',
   );
   function ferry(t, express) {
-    const p = wrap(t / cycle + (express ? 0.87 : 0.23), 1);
+    const p = wrap(t / cycle + (express ? 0.87 : 0.292), 1);
     const x = 7 + 1522 * (express ? 1 - p : p);
     const y = express ? 466 + 9 * sin(x / 405) : 507 + 18 * sin(x / 297);
     const step = t * TAU;
@@ -900,7 +901,7 @@ function islandScene(ctx, sky = '#f0fbff') {
       dot(-25 + i * 13, 9 + sin(step + i) * 3, 11, 1.8, i % 2 ? '#fff6cc8f' : '#2c73948a');
     ctx.translate(0, 1.55 * sin(step / 2));
     ctx.rotate(0.022 * sin(step));
-    const paint = express ? '#006b91' : '#de5623';
+    const paint = express ? '#006b91' : '#137d82';
     poly(
       [
         [-56, -12],
@@ -1002,7 +1003,7 @@ function islandScene(ctx, sky = '#f0fbff') {
         [-13, -43],
         [-27, -41 + sin(step)],
       ],
-      '#e55334',
+      '#ffbd3b',
       3.6,
     );
     if (night) {
@@ -1057,7 +1058,7 @@ function islandScene(ctx, sky = '#f0fbff') {
             [r * 0.21, 3],
             [1, 1],
           ],
-          '#a7bac7',
+          night ? '#84c1c9' : '#145164',
         );
         poly(
           [
@@ -1067,24 +1068,24 @@ function islandScene(ctx, sky = '#f0fbff') {
             [r * 0.28, 1],
             [1, 1],
           ],
-          '#fffefa',
+          night ? '#eefffa' : '#40b5b6',
         );
       }
-      dot(0, 0, 8, 8, '#7193aa');
+      dot(0, 0, 8, 8, '#145164');
       dot(-1, -1, 6.7, 6.7, '#fffef0');
       dot(-1, -1, 2.9, 2.9, '#fdba48');
       ctx.restore();
     }
   }
   const glassRoofs = new Path2D(
-    'M998 522 Q1088 478 1218 510 Q1115 516 1052 555Z M1230 559 L1370 493 Q1420 491 1445 505 Q1331 564 1230 559Z M1100 294 L1222 244 L1254 257 L1130 310Z M1168 301 L1273 256 L1300 266 L1199 319Z M1231 309 L1323 267 L1352 280 L1257 326Z',
+    'M1004 590Q1090 550 1130 565V700H1004Z M1266 601Q1346 544 1393 565V699H1266Z',
   );
   function skyline(t) {
     ctx.save();
     ctx.clip(glassRoofs);
     const x = 799 + wrap(t / 8 + 0.41, 1) * 850;
     ctx.fillStyle = gradient(x, 460, x + 116, 501, '#fff0', '#dcf9ff99', '#fff0');
-    ctx.fillRect(980, 239, 480, 326);
+    ctx.fillRect(995, 545, 410, 165);
     ctx.restore();
     for (const [x0, y0, shift] of [
       [1103, 176, 0],
@@ -1113,80 +1114,45 @@ function islandScene(ctx, sky = '#f0fbff') {
       ctx.restore();
     }
   }
+  // Light the actual lamp heads, skylights and bridge tips on the vector map.
   const lamps = [
-    [198, 873],
-    [372, 862],
-    [593, 831],
-    [823, 804],
-    [994, 824],
-    [1115, 796],
-    [1354, 791],
-    [488, 548],
-    [512, 540],
-    [538, 525],
-    [932, 384],
-    [949, 382],
-    [968, 378],
-    [238, 539],
-    [690, 363],
-    [834, 294],
+    [225, 780],
+    [483, 779],
+    [860, 715],
+    [1143, 725],
+    [690, 356],
+    [838, 291],
   ];
   function evening(t) {
-    for (const [x, y] of lamps) light(x, y, 14);
+    for (const [x, y] of lamps) light(x, y, 15);
     for (const [x, y] of [
-      [192, 106],
-      [349, 153],
-      [751, 59],
+      [140, 165],
+      [423, 198],
       [1103, 176],
       [1137, 176],
     ]) {
-      light(x, y, 11, '#ff704d', 0.2 + 0.76 * Math.pow(0.5 + 0.5 * cos(PI * t + x), 3));
+      light(x, y, 10, '#ff915a', 0.25 + 0.72 * Math.pow(0.5 + 0.5 * cos(PI * t + x), 3));
     }
-    // A few lit offices, aligned to the mullions of the towers and the riverfront.
-    for (const [x, y, cols, rows, dx, dy] of [
-      [731, 128, 6, 13, 7, -0.12],
-      [626, 137, 4, 6, 6, 0],
-      [866, 133, 4, 8, 6, 0],
-      [909, 209, 5, 5, 8, 0],
-      [649, 208, 6, 4, 7, 0.2],
-      [561, 166, 4, 6, 8, -0.35],
-      [983, 592, 7, 3, 10, 0.4],
-      [1075, 588, 9, 3, 9, -3.6],
-      [1227, 602, 10, 3, 11, 1.6],
-      [1350, 621, 7, 3, 10, -3],
-      [1091, 330, 5, 1, 6, 1],
-      [1199, 345, 6, 1, 7, 0.8],
+    for (const [x, y, cols, rows] of [
+      [497, 214, 3, 2],
+      [605, 199, 4, 6],
+      [705, 217, 3, 5],
+      [748, 101, 2, 4],
+      [765, 182, 2, 8],
+      [845, 226, 3, 4],
+      [932, 202, 3, 4],
     ]) {
       for (let i = 0; i < cols; i++)
         for (let j = 0; j < rows; j++) {
           const n = sin(72 * i + 31 * j + x);
-          if (n < 0.18) continue;
-          const left = x + i * dx,
-            top = y + dy * i + j * (x > 950 ? 16 : 10);
+          if (n < 0.06) continue;
           ctx.save();
-          ctx.globalAlpha = 0.67 + 0.18 * cos((t * PI) / 3 + x + n * 24);
-          poly(
-            [
-              [left, top],
-              [left + dx * 0.62, top + dy * 0.62],
-              [left + dx * 0.62, top + dy * 0.62 + 5],
-              [left, top + 5],
-            ],
-            n > 0.67 ? '#ffda79' : '#e2fdff',
-          );
+          ctx.globalAlpha = 0.72 + 0.16 * cos((t * PI) / 3 + x + n * 24);
+          ctx.fillStyle = n > 0.67 ? '#ffdb8f' : '#92e4e0';
+          ctx.fillRect(x + i * 11, y + j * 11, 5, 6);
           ctx.restore();
         }
     }
-    for (const [x, y] of [
-      [614, 246],
-      [979, 237],
-      [248, 571],
-      [1278, 717],
-      [1159, 680],
-      [687, 467],
-      [846, 421],
-    ])
-      light(x, y, 23, '#ffc257', 0.75);
   }
   return (seconds) => {
     const t = wrap(seconds, cycle);
