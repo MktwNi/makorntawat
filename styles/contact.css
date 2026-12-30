@@ -178,14 +178,6 @@ footer:has(#contact:not([hidden])) {
   color: var(--sea);
   background: var(--foam);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .contact-social a svg:last-child {
-    transition: transform 0.18s ease;
-  }
-  .contact-social a:hover svg:last-child {
-    transform: translate(2px, -2px);
-  }
-}
 #contact:not([hidden]) + .site-meta {
   max-width: none;
   width: var(--contact-width);

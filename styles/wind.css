@@ -424,18 +424,9 @@
 .grove .field-link p {
   color: #e4f1ee;
 }
-.grove .field-open {
-  border-color: #d9f3ef66;
-}
-.grove .in-light .field-open {
-  background: #ffe196;
-  color: #163934;
-  border-color: #ffe196;
-}
 .grove .field-note.in-light h3 {
   color: #ffe7a3;
 }
-.grove .field-open,
 .grove .field-link h3 {
   transition:
     color 0.21s,

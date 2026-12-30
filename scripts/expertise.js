@@ -88,7 +88,7 @@ function expertiseSection() {
       const poster = examples.find((r) => r.poster && thumb({ cover: r.poster }));
       const src = field ? thumb({ cover: key }) : poster ? thumb({ cover: poster.poster }) : '';
       const links = examples
-        .map((r) => `<a href="#projects/${e(r.id)}">${e(r.title)}${icon('arrow-up-right', 18)}</a>`)
+        .map((r) => `<a href="#projects/${e(r.id)}">${e(r.title)}</a>`)
         .join('');
       return `${topic.group ? `<h3>${e(topic.group)}</h3>` : ''}${toggle}
       <div class="topic-view" id="example-${i}" role="region" aria-labelledby="topic-${i}" hidden>

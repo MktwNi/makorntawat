@@ -386,11 +386,6 @@
 .study-research b {
   font-weight: 500;
 }
-.study-research svg {
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 3px;
-}
 .study-empty {
   padding-block: 35px;
   color: var(--muted);

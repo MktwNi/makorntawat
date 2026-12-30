@@ -293,7 +293,7 @@ const publicLabel = 'โครงการภาครัฐ';
 const publicWorks = () => published('projects').filter((r) => r.agency);
 const publicLink = () =>
   publicWorks().length
-    ? `<a href="#${publicPath}" class="public-link">${publicLabel} ${icon('arrow-up-right', 18)}</a>`
+    ? `<a href="#${publicPath}" class="public-link">${publicLabel}</a>`
     : '';
 const projectLabel = (r) =>
   r.id === 'p3' ? 'งานทวนสอบ CFO' : r.agency ? 'ภาครัฐ | ' + e(r.tag) : e(r.tag);
@@ -363,7 +363,7 @@ function homeArchive(heading = (title) => title) {
     }</section>
   <section class="selected home-blog">${sectionHead(heading('บทความ', publishedPosts.length), 'blog')}
     ${posts.length ? `<div class="post-list">${posts.map(postRow).join('')}</div>` : empty('ยังไม่มีบทความ', 'blog')}</section>
-  <nav class="indexes" aria-label="ประวัติและผลงาน">${['work', 'education', 'about'].map((k) => `<a href="#${k}">${icon(categories[k][1], 23)}${titles[k]}${icon('arrow-up-right', 19)}</a>`).join('')}</nav>`;
+  <nav class="indexes" aria-label="ประวัติและผลงาน">${['work', 'education', 'about'].map((k) => `<a href="#${k}">${icon(categories[k][1], 23)}${titles[k]}</a>`).join('')}</nav>`;
 }
 function profileLocation() {
   return profile.location
@@ -427,7 +427,7 @@ function linkedProjectCard(r, href) {
   return `<article class="project"><a href="${e(href)}">
       <div class="plate poster">${posterImage(r, 'cover')}${talk ? `<span class="talk-photo">${visual}</span>` : ''}</div>
       <div class="description"><div class="kind">${label}</div>
-      <h3><span>${projectTitle(r)}</span> ${icon('arrow-up-right', 19)}</h3>
+      <h3><span>${projectTitle(r)}</span></h3>
       ${talk ? `<div class="talk-meta">${icon('microphone', 16)} ${e([r.role, r.date || r.length].filter(Boolean).join(' | '))}</div>` : ''}<p>${e(projectPreview(r))}</p></div></a>${saveBtn(r)}</article>`;
 }
 function certificateCard(r, eager = false) {
@@ -436,7 +436,7 @@ function certificateCard(r, eager = false) {
     ${hasPhoto ? `<button class="certificate-photo" data-file="certificate" data-item="${r.id}" aria-label="ขยายใบรับรอง ${e(r.title)}"><img loading="${eager === true ? 'eager' : 'lazy'}" decoding="async" src="${thumb(r)}" alt="${e(r.title)}"></button>` : ''}
     <a class="certificate-caption" href="#certificates/${r.id}">
       <div class="meta"><span>${e(r.tag)}</span>${r.date ? `<span>${e(r.date)}</span>` : ''}</div>
-      <h3>${e(r.title)} ${icon('arrow-up-right', 18)}</h3>
+      <h3>${e(r.title)}</h3>
       ${r.issuer ? `<p>${e(r.issuer)}</p>` : ''}
     </a></article>`;
 }
@@ -472,7 +472,7 @@ function trainingAgenda(r, pages) {
         return `<button class="plate-link agenda-page" data-item="${e(r.id)}" data-file="${e(key)}" aria-label="เปิดกำหนดการ หน้า ${i + 1} วันที่ ${e(date)} ${e(topic || '')}">
         <img src="${assets[key]}" alt="">
         <span><small>หน้า ${i + 1}</small><strong>${e(date)}</strong>${e(topic || '')}</span>
-        ${icon('arrow-up-right', 18)}</button>`;
+      </button>`;
       })
       .join('')}</div>
   </section>`;
@@ -582,7 +582,7 @@ function evidence(r) {
             file,
             label,
           ]) => `<button class="plate-link" data-file="${e(file)}" data-item="${r.id}" aria-label="ขยายภาพ ${e(label)}">
-      <img src="${assets[file]}" alt=""><span>${e(label)} ${icon('arrow-up-right', 16)}</span></button>`,
+      <img src="${assets[file]}" alt=""><span>${e(label)}</span></button>`,
         )
         .join('')}</div></div>`;
   }
@@ -640,7 +640,7 @@ function viewPlate(record, file) {
   const source = cert || file === 'original' ? thumb(r) : assets[item[0]];
   const switching = panel.open && panel.classList.contains('viewer');
   const caption = cert
-    ? `<a href="#certificates/${r.id}">รายละเอียด ${icon('arrow-up-right', 17)}</a>`
+    ? `<a href="#certificates/${r.id}">รายละเอียด</a>`
     : e(item[1]);
   const notes = cert ? certificateLearning(r) : '';
   const title = isPage
@@ -742,10 +742,10 @@ function details(record) {
       ${website ? '<div class="website-head"><div>' : ''}
       <h1>${e(r.title)}</h1>
       ${gov ? `<p class="agency">${e(r.agency)}</p>` : ''}
-      ${website ? `</div><a href="${e(website)}" class="primary visit-website" rel="noopener noreferrer" target="_blank">เปิดเว็บไซต์โครงการ ${icon('arrow-up-right', 19)}</a></div>` : ''}
+      ${website ? `</div><a href="${e(website)}" class="primary visit-website" rel="noopener noreferrer" target="_blank">เปิดเว็บไซต์โครงการ</a></div>` : ''}
       ${r.summary && !r.role ? `<p class="lead">${e(r.summary)}</p>` : ''}
       ${cert ? `<p class="lead">${e(r.issuer || (r.badge ? 'ใบรับรองการเรียนจบหลักสูตร' : 'ประวัติการอบรม'))}</p>` : ''}
-      ${link ? `<a class="source-link" target="_blank" rel="noopener noreferrer" href="https://coursera.org/verify/${r.code}">ตรวจสอบใบรับรองกับ Coursera ${icon('arrow-up-right', 18)}</a>` : ''}
+      ${link ? `<a class="source-link" target="_blank" rel="noopener noreferrer" href="https://coursera.org/verify/${r.code}">ตรวจสอบใบรับรองกับ Coursera</a>` : ''}
       ${certificateLearning(r)}
       ${facts.length ? `<dl class="facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${e(value)}</dd></div>`).join('')}</dl>` : ''}
       ${projectOutcomes(r)}

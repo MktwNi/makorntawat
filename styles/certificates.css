@@ -453,10 +453,6 @@
   width: 100%;
   text-wrap: pretty;
 }
-.course-results .certificate-caption h3 svg {
-  margin-top: 3px;
-  color: var(--blue);
-}
 .course-results .certificate-caption p {
   font-size: 14px;
   line-height: 1.55;
@@ -699,9 +695,6 @@
   .course-list .certificate-caption h3 {
     font-size: 15px;
     margin: 5px 0;
-  }
-  .course-list .certificate-caption .i-arrow-up-right {
-    display: none;
   }
 }
 @media (max-width: 365px) {

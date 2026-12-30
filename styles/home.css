@@ -163,11 +163,6 @@
   line-height: 1.45;
   color: var(--name);
 }
-.captions svg {
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 6px;
-}
 .vista .intro-links .primary {
   background: var(--name);
   color: var(--hero-bg);

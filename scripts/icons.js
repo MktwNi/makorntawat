@@ -70,6 +70,4 @@ const paths = {
     '<g stroke-width="1.8"><path d="M4.5 12.4l4.8 4.8 9.2-9.5" fill="none" stroke="currentColor" class="d" pathLength="1"/></g>',
   microphone:
     '<g stroke-width="1.8"><rect x="9" y="3" width="6" height="10" rx="3" fill="none" stroke="currentColor" class="m"/><path d="M5.5 10.5v2a6.5 6.5 0 0 0 13 0v-2" stroke="currentColor" fill="none"/><path d="M12 19v2.5" stroke="currentColor" fill="none"/><path d="M9 21.5h6" stroke="currentColor" fill="none"/></g>',
-  'arrow-up-right':
-    '<g stroke-width="1.8"><path d="M6 18L18 6L10 6L18 6L18 14" fill="none" stroke="currentColor" class="m d" pathLength="1"/></g>',
 };

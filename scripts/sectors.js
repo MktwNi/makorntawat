@@ -19,7 +19,7 @@ const sectorNumber = (i) => String(i + 1).padStart(2, '0');
 const hasSectors = () => published('projects').some((r) => r.id === 'p3');
 const sectorLink = () =>
   hasSectors()
-    ? `<a class="sector-link" href="#projects/p3">ตารางงานทวนสอบ ${icon('arrow-up-right', 18)}</a>`
+    ? `<a class="sector-link" href="#projects/p3">ตารางงานทวนสอบ</a>`
     : '';
 function sectorRows(r) {
   return sectorNames.map((name, i) => {
@@ -91,7 +91,7 @@ function sectorPage(r) {
     key,
     first,
   ) => `<button type="button" class="${first ? 'full-image' : 'plate-link'}" data-file="${e(key)}" data-item="p3" aria-label="ขยายภาพ ${e(label)}">
-    <img src="${img}" alt="${e(label)}" loading="lazy"><span>${e(label)} ${icon('arrow-up-right', 16)}</span></button>`;
+    <img src="${img}" alt="${e(label)}" loading="lazy"><span>${e(label)}</span></button>`;
   return `<article class="sector-page">
     <div class="read-tools">
       <a class="back" href="#projects">${icon('arrow-left', 19)} ผลงานและโครงการ</a>
@@ -155,7 +155,7 @@ function sectorPage(r) {
       </div>
       <div class="sector-notes" id="scope-note">
         <p><b>—</b> ยังไม่มีข้อมูลยืนยันบทบาทในสาขานี้</p>
-        <p>แบ่งสาขาตาม <a target="_blank" rel="noopener noreferrer" href="https://www.tisi.go.th/data/pdf/onsc/accredit_manual/acm05.pdf#page=5">ตารางที่ 1 ของ สมอ. ${icon('arrow-up-right', 15)}</a></p>
+        <p>แบ่งสาขาตาม <a target="_blank" rel="noopener noreferrer" href="https://www.tisi.go.th/data/pdf/onsc/accredit_manual/acm05.pdf#page=5">ตารางที่ 1 ของ สมอ.</a></p>
       </div>
       <div class="sector-print-summary">ประสบการณ์หัวหน้าผู้ทวนสอบ (LV) ในสาขา ${numbers(lead)}<br>ผลประเมินผู้ทบทวนอิสระ (IR) ในสาขา ${numbers(review)}
         <small>Icons by IconSaga | iconsaga.com</small>

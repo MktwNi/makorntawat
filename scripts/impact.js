@@ -48,7 +48,7 @@ function cfpItems(items, projects, base = '#projects') {
     .map((item) => {
       const match = projects.find((p) => p.id === item.project);
       const name = match
-        ? `<a href="${base}/${e(match.id)}">${e(item.name)} ${icon('arrow-up-right', 16)}</a>`
+        ? `<a href="${base}/${e(match.id)}">${e(item.name)}</a>`
         : e(item.name);
       return `<li><span>${name}</span><b>${goalNumber(item.count)} SKU</b></li>`;
     })
@@ -338,7 +338,7 @@ function registryResult(r, list = false) {
   if (!Number.isSafeInteger(record) || !/^[a-f0-9-]{36}$/.test(report)) return '';
   const db = 'https://tver.tgo.or.th/database/';
   const source = (href, text) =>
-    `<a href="${e(db + href)}" target="_blank" rel="noopener noreferrer">${text} ${icon('arrow-up-right', 15)}</a>`;
+    `<a href="${e(db + href)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   return `<article class="registry-item">
     ${list ? `<a class="registry-photo" href="#projects/${r.id}" tabindex="-1" aria-hidden="true">${posterImage(r)}<span>ภาพประกอบ</span></a>` : ''}
     <div class="registry-about">

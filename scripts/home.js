@@ -197,7 +197,7 @@ function waveHome() {
         <div class="captions" aria-live="off" aria-atomic="true">${slides
           .map(
             (s, i) => `
-          <a href="${s.href}" ${i ? 'hidden' : ''}>${e(s.title)}${i ? icon('arrow-up-right', 20) : ''}</a>`,
+          <a href="${s.href}" ${i ? 'hidden' : ''}>${e(s.title)}</a>`,
           )
           .join('')}</div>
         <div class="intro-links">
@@ -267,7 +267,7 @@ function waveHome() {
       <div class="album-strip">
         <div class="strip-heading">
           <h2 id="work-picks">${waveHeading('ผลงาน', showcase.length)}</h2>
-          <a href="#projects">ดูผลงานทั้งหมด ${icon('arrow-up-right', 19)}</a>
+          <a href="#projects">ดูผลงานทั้งหมด</a>
         </div>
         <div class="project-jumps" role="group" aria-label="เลือกหมวดผลงาน">
           ${groups.map((g, i) => `<button data-jump="${g.slug}" aria-controls="work-slides" aria-pressed="${i === 0}">${e(g.label)}</button>`).join('')}

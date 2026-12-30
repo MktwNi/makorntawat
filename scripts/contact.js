@@ -33,7 +33,7 @@ function contactStrip() {
   const social = (url, glyph, title) => {
     if (!url) return '';
     const label = icon(glyph, 20) + '<b>' + title + '</b>';
-    return `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${label}${icon('arrow-up-right', 17)}</a>`;
+    return `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   };
   const networks =
     social(profile.lineUrl, 'chat-bubble', 'LINE') +

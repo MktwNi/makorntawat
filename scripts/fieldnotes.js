@@ -11,7 +11,7 @@ function fieldNotes(notes) {
       <article class="field-note field-${scene}">
         <span class="field-numeral" aria-hidden="true">${twoDigits(i + 1)}</span>
         <a class="field-link" href="${href}">
-          <h3>${e(label)}</h3><span class="field-open">${icon('arrow-up-right', 22)}</span>
+          <h3>${e(label)}</h3>
           <p>${e(line)}</p>
         </a>
         <button type="button" class="field-art" aria-label="แตะเพื่อ${action}">

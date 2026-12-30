@@ -1139,9 +1139,6 @@ fieldset small {
   line-height: 1.5;
   text-wrap: balance;
 }
-.description h3 svg {
-  margin-top: 4px;
-}
 .project .save {
   position: absolute;
   top: 11px;
@@ -1217,9 +1214,6 @@ fieldset small {
   font-size: 17px;
   flex: 1;
   font-weight: 500;
-}
-.indexes a svg:last-child {
-  margin-left: auto;
 }
 .inside {
   padding-top: 32px;
@@ -1563,9 +1557,6 @@ fieldset small {
   .indexes a {
     font-size: 15px;
     gap: 7px;
-  }
-  .indexes a svg:last-child {
-    display: none;
   }
 }
 @media (max-width: 760px) {
@@ -2328,9 +2319,6 @@ fieldset small {
 .certificate-caption:hover h3,
 .certificate-caption:focus-visible h3 {
   color: var(--blue);
-}
-.certificate-caption h3 svg {
-  margin-top: 4px;
 }
 .certificate-caption p {
   font-size: 14px;

@@ -167,13 +167,13 @@ function projectSpotlight(r, href, group) {
       <div class="plate poster">${posterImage(r, 'cover')}</div>
     </a>
     <div class="feature-copy">
-      <span class="feature-category">${headline}${shortcut ? `<a href="${group.href}">ดูทั้งหมวด (${group.rows.length}) ${icon('arrow-up-right', 15)}</a>` : ''}</span>
+      <span class="feature-category">${headline}${shortcut ? `<a href="${group.href}">ดูทั้งหมวด (${group.rows.length})</a>` : ''}</span>
       <h2>${projectTitle(r)}</h2>
       ${projectPreview(r) ? `<p>${e(projectPreview(r))}${samples ? ` | ตัวอย่างจาก ${samples} องค์กร` : ''}</p>` : ''}
       ${verify ? verificationFacts(r) : ''}
       <div class="feature-actions">
         <a class="feature-open${verify ? ' sector-link' : ''}" href="${e(href)}">${verify ? 'ดูตารางทวนสอบ ' + sectorNames.length + ' สาขา' : 'ดูรายละเอียดผลงาน'} ${icon('arrow-right', 18)}</a>
-        ${photo ? `<button type="button" class="feature-more" data-file="${e(file)}" data-item="p3">ดูภาพหน้างาน ${icon('arrow-up-right', 17)}</button>` : groupLink}
+        ${photo ? `<button type="button" class="feature-more" data-file="${e(file)}" data-item="p3">ดูภาพหน้างาน</button>` : groupLink}
       </div>
     </div>
     ${saveBtn(r)}
@@ -190,7 +190,7 @@ function verificationRelated() {
     .map(([id, kind, caption]) => {
       const row = published(kind).find((item) => item.id === id);
       if (!row) return '';
-      return `<a href="#${kind}/${id}"><span>${e(caption)}<small>${e(kind === 'work' ? row.tag : row.title)}</small></span>${icon('arrow-up-right', 17)}</a>`;
+      return `<a href="#${kind}/${id}"><span>${e(caption)}<small>${e(kind === 'work' ? row.tag : row.title)}</small></span></a>`;
     })
     .join('');
   return links
@@ -248,7 +248,7 @@ function consultingSummary(group, selected) {
         : projects
             .map(
               (p) =>
-                `<li><a href="${base}/${e(p.id)}">${e(p.title)} ${icon('arrow-up-right', 16)}</a></li>`,
+                `<li><a href="${base}/${e(p.id)}">${e(p.title)}</a></li>`,
             )
             .join('');
       const id = 'consult-' + code.toLowerCase() + '-list';
@@ -417,7 +417,7 @@ function setCarbonLessons(project) {
       <figcaption>
         <span>${chapter}</span>
         <h3>${e(caption)}</h3>
-        <a href="${e(url)}" target="_blank" rel="noopener noreferrer">${link} ${icon('arrow-up-right', 17)}</a>
+        <a href="${e(url)}" target="_blank" rel="noopener noreferrer">${link}</a>
       </figcaption>
     </figure>`;
   });

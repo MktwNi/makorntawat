@@ -69,9 +69,8 @@
 }
 .field-link {
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 8px 4px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
   padding: var(--inset) var(--inset) 6px;
   border-radius: inherit;
   flex: 1;
@@ -93,19 +92,6 @@
 .field-link p span {
   white-space: nowrap;
 }
-.field-open {
-  display: grid;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  height: 38px;
-  width: 38px;
-}
-.field-link:is(:hover, :focus-visible) .field-open {
-  background: var(--label);
-  border-color: var(--label);
-  color: var(--top);
-}
 .field-art {
   display: block;
   position: relative;
@@ -126,14 +112,6 @@
   }
   .field-link h3 {
     font-size: 19px;
-  }
-  .field-open {
-    width: 31px;
-    height: 31px;
-  }
-  .field-open svg {
-    width: 18px;
-    height: 18px;
   }
   .field-link p {
     font-size: 14px;
@@ -185,18 +163,7 @@
     font-size: clamp(38px, 8vw, 54px);
     top: 12px;
     bottom: auto;
-    right: 15%;
-  }
-  .field-open {
-    position: absolute;
-    right: 16px;
-    top: 16px;
-    z-index: 1;
-  }
-  .field-open:after {
-    position: absolute;
-    content: '';
-    inset: -8px;
+    right: var(--inset);
   }
 }
 @media (max-width: 600px) {
@@ -206,9 +173,6 @@
   .field-note {
     --inset: 17px;
     grid-template-columns: 52% 48%;
-  }
-  .field-numeral {
-    right: 17%;
   }
   .field-link p {
     line-height: 1.55;
@@ -229,7 +193,6 @@
     font-size: 17px;
   }
   .field-numeral {
-    right: 21%;
     font-size: 34px;
   }
 }
@@ -322,11 +285,6 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .field-open {
-    transition:
-      color 0.16s,
-      background-color 0.16s;
-  }
   .field-art.playing .fn-rotor {
     transform-origin: 12px 9.5px;
     animation: fn-breeze 1.52s cubic-bezier(0.4, 0, 0.23, 1);

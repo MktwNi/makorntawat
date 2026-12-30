@@ -149,7 +149,7 @@
 }
 .job-link {
   display: grid;
-  grid-template-columns: var(--date) 124px 1fr auto;
+  grid-template-columns: var(--date) 124px 1fr;
   align-items: center;
   gap: 24px;
   padding: var(--y) 12px var(--y) 0;
@@ -231,10 +231,6 @@
   font-size: 15px;
   text-wrap: pretty;
 }
-.job-link > svg {
-  color: var(--sea);
-  justify-self: end;
-}
 .job-link:is(:hover, :focus-visible) h2,
 .job-reference:hover,
 .job-adjacent a:hover {
@@ -246,14 +242,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .job-more svg,
-  .job-link > svg,
-  .job-reference svg,
   .job-photo {
     transition: transform 0.3s ease;
-  }
-  .job-link:hover > svg,
-  .job-reference:hover svg {
-    transform: translate(2px, -2px);
   }
   .job-feature:hover .job-more svg {
     transform: translateX(5px);
@@ -420,10 +410,6 @@
   background: #fff;
   border: 1px solid var(--line);
 }
-.job-reference svg {
-  margin-left: auto;
-  color: var(--sea);
-}
 .job-adjacent {
   display: flex;
   gap: 20px;
@@ -457,7 +443,7 @@
     --y: 21px;
   }
   .job-link {
-    grid-template-columns: var(--date) 104px 1fr auto;
+    grid-template-columns: var(--date) 104px 1fr;
     gap: 16px;
     padding-right: 4px;
   }
@@ -489,7 +475,7 @@
     --y: 19px;
   }
   .job-link {
-    grid-template-columns: 107px 1fr auto;
+    grid-template-columns: 107px 1fr;
     padding-left: var(--indent);
     gap: 4px 17px;
   }
@@ -514,10 +500,6 @@
   }
   .job-copy {
     grid-column: 2;
-  }
-  .job-link > svg {
-    grid-column: 3;
-    grid-row: 1/3;
   }
   .job-link:not(:has(.job-thumb)) :is(.job-when, .job-copy) {
     grid-column: 1/3;
@@ -672,7 +654,7 @@
     margin-top: 4px;
   }
   .job-link {
-    grid-template-columns: minmax(0, 1fr) min(24%, 94px) auto;
+    grid-template-columns: minmax(0, 1fr) min(24%, 94px);
     gap: 3px 10px;
     padding-right: 0;
   }
@@ -699,9 +681,6 @@
   }
   .job-when {
     font-size: 13px;
-  }
-  .job-link > svg {
-    width: 17px;
   }
   .job-brief {
     display: none;
@@ -741,9 +720,6 @@
   .job-link {
     grid-template-columns: minmax(0, 1fr) 24%;
     gap: 2px 8px;
-  }
-  .job-link > svg {
-    display: none;
   }
   .job-timeline {
     --indent: 21px;

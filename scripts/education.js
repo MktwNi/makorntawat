@@ -83,8 +83,8 @@ function educationPage(active) {
         }
         ${thumb(r) ? `<button class="full-image" data-file="original" data-item="${r.id}" aria-label="ขยายภาพประกอบ ${e(r.title)}">${image(r, 'full-cover')}</button>` : ''}
         <div class="course-actions">
-          ${r.id === 'r6' && thesis ? `<a href="#projects/p7">ดูงานวิจัย VR ${icon('arrow-up-right', 17)}</a>` : ''}
-          ${r.id === 'r7' && registry && r.application?.includes('ทะเบียนคาร์บอน') ? `<a href="#projects/p1">ดูระบบติดตามทะเบียน ${icon('arrow-up-right', 17)}</a>` : ''}
+          ${r.id === 'r6' && thesis ? `<a href="#projects/p7">ดูงานวิจัย VR</a>` : ''}
+          ${r.id === 'r7' && registry && r.application?.includes('ทะเบียนคาร์บอน') ? `<a href="#projects/p1">ดูระบบติดตามทะเบียน</a>` : ''}
 
           ${saveBtn(r)}
         </div>
@@ -113,7 +113,7 @@ function educationPage(active) {
       </div>
       ${courses.length ? `<ol class="study-records" id="study-records">${courses.map(entry).join('')}</ol>` : '<p class="study-empty">ยังไม่มีประวัติการศึกษา</p>'}
       <nav class="study-links" aria-label="ผลงานและหลักสูตรที่เกี่ยวข้อง">
-        ${thesis ? `<a class="study-research" href="#projects/p7"><span>หัวข้อวิทยานิพนธ์</span><b>${e(thesis.title)} ${icon('arrow-up-right', 17)}</b></a>` : ''}
+        ${thesis ? `<a class="study-research" href="#projects/p7"><span>หัวข้อวิทยานิพนธ์</span><b>${e(thesis.title)}</b></a>` : ''}
         ${more}
       </nav>
     </section>

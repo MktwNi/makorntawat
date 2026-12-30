@@ -126,7 +126,6 @@ function careerIndex() {
         ${job.tag ? `<p class="job-org">${e(job.tag)}</p>` : ''}
         ${summary ? `<p class="job-brief">${e(summary)}</p>` : ''}
       </div>
-      ${icon('arrow-up-right', 22)}
     </a></li>`;
   };
   return `<div class="job-index">
@@ -152,7 +151,7 @@ function careerRelated(title, rows) {
     .map(
       (r) => `<a class="job-reference" href="#${r.kind}/${e(r.id)}">
     ${image(r)}
-    <span>${e(r.title)}</span>${icon('arrow-up-right', 19)}
+    <span>${e(r.title)}</span>
   </a>`,
     )
     .join('')}</section>`;

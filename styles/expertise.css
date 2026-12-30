@@ -177,8 +177,7 @@
   overflow-wrap: anywhere;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .expertise-grid button,
-  .topic-work .icon {
+  .expertise-grid button {
     transition:
       background-color 0.17s,
       color 0.17s,
@@ -192,9 +191,6 @@
       opacity: 0.52;
       transform: translateY(3px);
     }
-  }
-  .topic-work a:hover .icon {
-    transform: translate(2px, -2px);
   }
 }
 @media (max-width: 980px) {
