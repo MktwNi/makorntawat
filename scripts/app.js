@@ -407,12 +407,10 @@ function projectCard(r) {
 function linkedProjectCard(r, href) {
   const talk = projectFamily(r).slug === 'speaking';
   const onsite =
-    talk && r.poster === 'poster-' + r.id && ['green-skills', 'nakhon-nayok'].includes(r.id);
+    talk && r.poster === 'poster-' + r.id && ['green-skills', 'nakhon-nayok', 'carbonform'].includes(r.id);
   const visual =
     r.poster === 'poster-ghg-lessons'
       ? 'ภาพจากบทเรียน'
-      : r.poster === 'poster-carbonform'
-      ? 'ภาพวิทยากร'
       : onsite
         ? 'ภาพหน้างาน'
         : r.poster === 'poster-sa-kaeo'
